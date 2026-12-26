@@ -130,7 +130,7 @@ const homepageBase = z.strictObject({
     )
     .nullable()
     .default(null),
-  // The same first screen after the capture closed a full-screen popup, on a
+  // The same first screen after the capture closed a full-screen or signup popup, on a
   // page whose popup it closed; other pages leave it out. Same rule as
   // screenshot, and it needs one.
   screenshot_after_popup: z

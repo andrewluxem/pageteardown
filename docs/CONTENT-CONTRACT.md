@@ -45,7 +45,7 @@ pages:                              # at least one
       - { name: Other links, result: unverified, detail: "HTTP 403 on two attempts" }
       - { name: Page load, result: pass }
     screenshot: null                   # or https://jvx7f1mxqao2jbqs.public.blob.vercel-storage.com/... (or "/shots/<file>" for fixtures)
-    screenshot_after_popup: https://jvx7f1mxqao2jbqs.public.blob.vercel-storage.com/shots/2026-11-02/kestrel-outdoor-home-b.webp   # optional; only where the capture closed a full-screen popup
+    screenshot_after_popup: https://jvx7f1mxqao2jbqs.public.blob.vercel-storage.com/shots/2026-11-02/kestrel-outdoor-home-b.webp   # optional; only where the capture closed a full-screen or signup popup
     correction:                        # optional; set when a published score changes
       date: 2026-11-04
       note: "Technical hygiene raised from 1 to 3: the link resolved on a recheck the same night."
@@ -93,7 +93,7 @@ Rules:
   committed. The capture is the 375x667 phone viewport at 2x (750x1334) or 3x
   (1125x2001).
 - `screenshot_after_popup` is optional: the same first screen after the
-  capture closed a full-screen popup. Only a page whose popup the capture
+  capture closed a full-screen or signup popup. Only a page whose popup the capture
   closed carries it; every other page leaves it out (never `null`). The host
   rule is the same as `screenshot`'s, and a page with it must have a
   `screenshot`. The scorecard then shows both, captioned "First screen" and
@@ -262,7 +262,7 @@ D-046 in page-scoreboard's `docs/decisions.md`.
   has some. Evidence is cut at the last sentence or clause end within 140
   characters, or at a word boundary with "…", never mid-word, and judge quotes
   keep the page's own punctuation.
-- **State B.** Where the capture dismissed a full-screen popup, the content
+- **State B.** Where the capture dismissed a full-screen or signup popup, the content
   checks are judged on the screen after the dismissal (rubric "Scored
   screen"). Their details, and the evidence quoted from them in notes, start
   with "After closing the popup: ", because `screenshot` is the screen before
