@@ -29,6 +29,10 @@ export const SITE = {
   // (src/pages/watchlist.astro) with "Planned launch price..." under it;
   // nothing else reads it.
   watchlistPrice: '$39/mo',
+  // The one-off homepage teardown's price as display text, shown on
+  // /homepage-teardown/ (src/pages/homepage-teardown.astro); nothing else
+  // reads it.
+  teardownPrice: '$250',
 };
 
 export const SITE_HOST = new URL(SITE.siteUrl).host;

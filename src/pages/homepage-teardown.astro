@@ -1,0 +1,60 @@
+---
+// The one-off paid report. Reached by direct link only for now: not in the
+// header or footer, and noindex, so astro.config.mjs keeps it out of the
+// sitemap. Ordering is by email; there is no checkout.
+import Base from '../layouts/Base.astro';
+import { SITE, mailto } from '../config/site';
+import { DIMENSION_KEYS } from '../config/rubric';
+---
+<Base title="Homepage teardown" description="A one-off report on your phone homepage: what a first-time visitor sees, how it compares with other retailers, and what to fix first." noindex>
+  <div class="with-rail">
+    <div class="main">
+      <p class="eyebrow">Homepage teardown · One-off report</p>
+      <h1 class="display ht-h1">What new visitors see on your homepage</h1>
+      <p class="lede ht-lede">We capture your homepage on a phone as a first-time visitor: no account, no cookies, nothing clicked. We score that first screen, compare it with the other retail homepages captured the same night, and tell you what to fix first.</p>
+
+      <div class="prose ht-body">
+        <h2>What's in the report</h2>
+        <ul>
+          <li>The screenshot we scored, and a second with any popup closed</li>
+          <li>A 1 to 5 score on {DIMENSION_KEYS.length} dimensions, with the evidence behind each</li>
+          <li>How many of the other homepages pass each check yours misses</li>
+          <li>Three fixes in priority order, specific enough to hand to a designer</li>
+          <li>Questions for your team, where the answer depends on data we can't see</li>
+          <li>A second capture within 60 days, to see whether your changes moved the score</li>
+        </ul>
+
+        <h2>What it doesn't cover</h2>
+        <p>The report covers the first screen on a phone, not desktop, product pages or checkout. It can't tell you what a change will do to conversion.</p>
+        <p>The rubric is pre-calibration: outside marketers haven't yet rated the same pages to check the scores. A person reads every finding against the screenshot, and the evidence is in the report so you can judge it yourself.</p>
+        <p>Buying a report never changes a brand's score on the public board.</p>
+      </div>
+    </div>
+    <aside class="rail" aria-label="Order a report">
+      <div class="card">
+        <p class="eyebrow">Price</p>
+        <p class="price num">{SITE.teardownPrice}</p>
+        <p class="price-note">One time, for one homepage. You get a PDF.</p>
+        <h2 class="ht-order">How to order</h2>
+        <ol class="ht-steps">
+          <li>Email us your homepage address.</li>
+          <li>We run a test capture. If your site blocks it and your team can't let it through, you pay nothing.</li>
+          <li>We send an invoice. The report arrives within five business days of payment.</li>
+        </ol>
+        <a class="btn btn--accent ht-btn" href={mailto('Homepage teardown')}>Email to order</a>
+        <p class="price-note">Or write to {SITE.contactEmail}.</p>
+      </div>
+    </aside>
+  </div>
+</Base>
+<style>
+  .ht-h1 { margin-top: 12px; max-width: 16ch; }
+  .ht-lede { margin-top: 18px; }
+  .ht-body { margin-top: 40px; }
+  .price { font-family: var(--font-mono); font-weight: 600; font-size: 2.5rem; line-height: 1.1; margin-top: 6px; }
+  .card .price-note { margin-top: 6px; font-size: var(--text-sm); color: var(--muted); }
+  .ht-order { font-size: 1.0625rem; margin-top: 24px; }
+  .ht-steps { padding-left: 1.25em; }
+  .ht-steps li + li { margin-top: 0.5em; }
+  .ht-btn { width: 100%; margin-top: 20px; }
+</style>
