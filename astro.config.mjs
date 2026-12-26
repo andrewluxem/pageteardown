@@ -7,9 +7,10 @@ import { SITE } from './src/config/site.ts';
 import { hasBoardFiles, isUnlistedBoardPath } from './src/config/board.ts';
 import { RUBRIC_IS_DRAFT } from './src/config/rubric.ts';
 
-// Noindex pages stay out of the sitemap: the utility pages, filtered board
-// views, and every board page while the rubric is a draft.
-const hidden = ['/signups-soon/', '/signed-up/'];
+// Noindex pages stay out of the sitemap: the utility pages, the homepage
+// teardown offer (direct link only for now), filtered board views, and every
+// board page while the rubric is a draft.
+const hidden = ['/signups-soon/', '/signed-up/', '/homepage-teardown/'];
 const boardShown = hasBoardFiles(fileURLToPath(new URL('.', import.meta.url)));
 const isHidden = (/** @type {string} */ path) =>
   hidden.includes(path) || isUnlistedBoardPath(path, { draft: RUBRIC_IS_DRAFT, boardShown });
