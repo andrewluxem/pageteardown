@@ -53,6 +53,7 @@ its dimension questions, anchors and rules from that file, so they are written n
 | `/page/<date>-<brand>-home/` | One homepage on one night: verdict, screenshot, details, eight dimensions, checks |
 | `/brand/<slug>/` | A brand's last 30 nights, with the nights it was not captured |
 | `/methodology/` | The rubric, read from the markdown |
+| `/email-popup-examples/` | Signup popups beside the homepages they covered. Indexable while the rubric is a draft, because it shows no scores. Notes are pinned to captures in `src/lib/popup-examples.ts`; not built on fixture boards |
 
 `RUBRIC_VERSION` and `RUBRIC_TAG` are in `src/config/rubric.ts`. While the version says `draft`, every
 board page is noindex and out of the sitemap; prelaunch checks it.
