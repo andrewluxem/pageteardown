@@ -1,6 +1,11 @@
 ---
 import wordmark from '../assets/brand/wordmark-on-light.svg';
 import { SITE, mailto } from '../config/site';
+import { fixturesEnabled } from '../config/board';
+import { hasBoard } from '../lib/content';
+
+// Built only with the real boards (src/pages/email-popup-examples/).
+const popups = (await hasBoard()) && !fixturesEnabled();
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -12,6 +17,7 @@ import { SITE, mailto } from '../config/site';
       </div>
     </div>
     <ul>
+      {popups && <li><a href="/email-popup-examples/">Email popup examples</a></li>}
       <li><a href="/privacy/">Privacy</a></li>
     </ul>
   </div>

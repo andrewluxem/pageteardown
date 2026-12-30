@@ -1,0 +1,121 @@
+---
+// /email-popup-examples/: real signup popups from the board's captures, each
+// beside the homepage it covered. A free page meant for search, so it is
+// indexable: it shows screenshots and what the popup says, never a score, and
+// does not wait on the rubric leaving draft. Not built on fixture boards,
+// which do not hold the pinned captures (a rest route, like /methodology/).
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+import SisterSites from '../../components/SisterSites.astro';
+import WatchlistCard from '../../components/WatchlistCard.astro';
+import { fixturesEnabled } from '../../config/board';
+import { getBoardNights, hasBoard } from '../../lib/content';
+import { formatLong, formatMedium } from '../../lib/dates';
+import { popupExamples, REVIEWED } from '../../lib/popup-examples';
+
+export const getStaticPaths = (async () =>
+  (await hasBoard()) && !fixturesEnabled() ? [{ params: { path: undefined } }] : []) satisfies GetStaticPaths;
+
+const examples = popupExamples(await getBoardNights());
+const total = examples.length;
+const count = (test: (e: (typeof examples)[number]) => boolean) => examples.filter(test).length;
+const percent = count((e) => e.kind === 'percent');
+const dollars = count((e) => e.kind === 'dollars');
+const gift = count((e) => e.kind === 'gift');
+const email = count((e) => e.firstStep === 'email');
+const tap = count((e) => e.firstStep === 'tap');
+const oldest = examples.map((e) => e.page.night).sort()[0]!;
+---
+<Base
+  title={`Email popup examples: ${total} retail homepages on a phone`}
+  description={`Signup popups from ${total} retail homepages, captured on a phone as a new visitor sees them, with the offer, the first step and the page behind each one.`}
+>
+  <div class="with-rail">
+    <div class="main">
+      <p class="eyebrow">Checked {formatLong(REVIEWED)}</p>
+      <h1 class="display pe-h1">Email popup examples from {total} retail homepages</h1>
+      <p class="lede pe-lede">What a first-time visitor sees on a phone before the homepage: the signup popup, what it offers, what it asks for first, and the page it covers.</p>
+
+      <section class="section" aria-labelledby="patterns-heading">
+        <h2 id="patterns-heading" class="display pe-h2">What the {total} popups have in common</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Every one leads with an incentive.</strong> {percent} offer a percentage off, {dollars} a dollar amount and {gift} a free gift.</li>
+            <li><strong>{email} ask for an email address on the first screen.</strong> The other {tap} ask for a tap first, such as a yes or no, or a question about what you came for.</li>
+            <li><strong>Two popups share the screen with a cookie notice.</strong> On e.l.f. Cosmetics and Rare Beauty the notice covers part of the signup popup, so a visitor has two things to close.</li>
+          </ul>
+          <p>These are examples, not a ranking. We can't see how many people sign up, so nothing here says which popup works best.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="table-heading">
+        <h2 id="table-heading" class="display pe-h2">Offers side by side</h2>
+        <div class="pe-scroll" tabindex="0" role="region" aria-labelledby="table-heading">
+          <table class="pe-table">
+            <thead><tr><th scope="col">Brand</th><th scope="col">Offer</th><th scope="col">First step</th></tr></thead>
+            <tbody>
+              {examples.map((e) => (
+                <tr>
+                  <th scope="row"><a href={`#${e.page.brand_slug}`}>{e.page.brand}</a></th>
+                  <td>{e.offer}</td>
+                  <td>{e.firstStep === 'email' ? 'Email address' : 'A tap'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <aside class="rail" aria-label="Watchlist"><WatchlistCard /></aside>
+  </div>
+
+  <section class="section" aria-labelledby="examples-heading">
+    <h2 id="examples-heading" class="display pe-h2">The popups</h2>
+    <ul class="pe-list">
+      {examples.map((e) => (
+        <li class="card pe-item" id={e.page.brand_slug}>
+          <h3 class="display pe-brand">{e.page.brand}</h3>
+          <p class="eyebrow">Captured {formatMedium(e.page.night)}</p>
+          <dl class="pe-facts">
+            <div><dt>Offer</dt><dd>{e.offer}</dd></div>
+            <div><dt>First step</dt><dd>{e.asks}</dd></div>
+          </dl>
+          <div class="pe-shots">
+            <PhoneShot screenshot={e.page.screenshot} alt={`${e.page.brand} signup popup on a phone: ${e.offer}`} caption="The popup" />
+            <PhoneShot screenshot={e.page.screenshot_after_popup} alt={`${e.page.brand} homepage on a phone after closing the signup popup`} caption="The page behind it" />
+          </div>
+          <p class="pe-more"><a href={`/page/${e.page.id}/`}>Full scorecard for this capture<span class="sr-only">: {e.page.brand}</span></a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="how-heading">
+    <h2 id="how-heading" class="display pe-h2">How these were captured</h2>
+    <div class="prose">
+      <p>Every night we open a fixed list of brand homepages in a phone-size browser with no account and no cookies, and take a screenshot before anything is tapped. When a popup is in the way, we try to close it and take a second one. This page shows the brands on <a href="/">our board</a> where that worked, using captures from {formatMedium(oldest)} to {formatMedium(REVIEWED)}. A brand may show a different popup, or none, on another day or to a returning visitor.</p>
+      <p>Google's search guidance also <a href="https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials">advises against popups that hide a page's content</a>, and suggests banners that take up a small part of the screen instead.</p>
+    </div>
+  </section>
+  <SisterSites />
+</Base>
+<style>
+  .pe-h1 { margin-top: 12px; max-width: 18ch; }
+  .pe-lede { margin-top: 18px; }
+  .pe-h2 { font-size: var(--h2); line-height: 1; margin-bottom: 16px; }
+  .pe-scroll { overflow-x: auto; }
+  .pe-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pe-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--rule); }
+  .pe-table th, .pe-table td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--rule-2); }
+  .pe-table thead th { border-top: 0; font-size: var(--text-sm); color: var(--muted); }
+  .pe-table tbody th { font-weight: 600; }
+  .pe-list { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .pe-item { display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 16px; }
+  .pe-brand { font-size: var(--h3); line-height: 1; }
+  .pe-facts { display: grid; gap: 8px; }
+  .pe-facts dt { font-size: var(--text-sm); color: var(--muted); }
+  .pe-facts dd { margin: 0; overflow-wrap: anywhere; }
+  .pe-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: auto; padding-top: 8px; }
+  .pe-more a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+</style>
